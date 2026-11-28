@@ -1,0 +1,17 @@
+{
+  "name": "floot",
+  "owner": {
+    "name": "Floot",
+    "url": "https://floot.dev"
+  },
+  "metadata": {
+    "description": "Claude Code plugins for Floot, the Flutter and Supabase starter kit."
+  },
+  "plugins": [
+    {
+      "name": "floot",
+      "source": "./plugins/floot",
+      "description": "Sets up a computer for Floot: the floot CLI, every tool it needs, sign-in, and your first app running with a sign-up."
+    }
+  ]
+}

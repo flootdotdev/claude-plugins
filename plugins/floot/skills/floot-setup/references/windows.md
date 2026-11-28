@@ -1,0 +1,103 @@
+# Windows
+
+Walked on Windows 11, in a Hyper-V VM from clean and on a desktop with tools already installed.
+
+## Your shell
+
+Claude Code runs commands in Git Bash when Git for Windows is installed, and in PowerShell otherwise. A clean Windows has no Git, so expect PowerShell first; floot's install brings Git through Scoop later. The commands below are PowerShell. From Git Bash, run each one as `powershell.exe -NoProfile -Command '<command>'`.
+
+## Order
+
+1. floot itself.
+2. `floot requirements install --yes`: Scoop, Git, FVM, the Supabase CLI, Deno, jq, and Flutter once Developer Mode is on.
+3. Developer Mode, a hand-off. The install holds Flutter back while it is off, so run the install again after it.
+4. WSL, a hand-off with a restart.
+5. Docker Desktop, a hand-off after the restart.
+6. Chrome, when the check's `chrome` row is not satisfied.
+
+Steps 3 to 6 can come in any order the check shows them; the only fixed orders are Developer Mode before Flutter, and WSL with its restart before Docker Desktop.
+
+## floot
+
+Install it, with no administrator needed:
+
+```powershell
+irm https://floot.dev/install.ps1 | iex
+```
+
+It installs `floot.exe` to `%USERPROFILE%\.floot\bin` and puts that folder at the front of the user `PATH`, which your shell does not see yet. Call it by its full path for the rest of the session:
+
+```powershell
+& "$env:USERPROFILE\.floot\bin\floot.exe" requirements check --json
+```
+
+An installer older than 1.1 put it in `%LOCALAPPDATA%\floot\bin`; the `installed floot ... to <path>` line it prints names the one to call.
+
+If the installer says another `floot` comes first on the `PATH` and names the command that removes it (such as `dart pub global deactivate floot_cli`), run that command and tell the buyer why: two installs means the older one answers.
+
+## Claude desktop and AppData
+
+Claude desktop, the app from claude.com, is an MSIX package: Windows keeps what any command you run writes under `AppData` (`%APPDATA%`, `%LOCALAPPDATA%`) in a store only Claude sees, and the buyer's own windows, where every hand-off runs, see none of it. Writes elsewhere, such as the user folder, the project and the user `PATH`, reach both. Claude Code in a terminal is not affected, but the rule costs nothing there, so follow it on every Windows:
+
+- floot keeps its files in `%USERPROFILE%\.floot`, so a session, a project or a floot you installed is the buyer's too.
+- Flutter's package cache is under `AppData`, so a `flutter pub get` you run fills only Claude's copy. `floot run` in the buyer's window fills theirs first, with a line saying Flutter's package cache is missing packages; that line is expected, and the run goes on.
+- A tool whose installer writes to `AppData` is the buyer's to install, in their window. Scoop, and everything it installs, lives in `%USERPROFILE%\scoop` and is yours.
+
+## The PATH after an install
+
+Scoop and FVM add folders to the user `PATH` and set `FVM_CACHE_PATH`, in the registry. Your shell kept the old values. Before calling a tool the install just added, load the new values into the command:
+
+```powershell
+$env:Path = [Environment]::GetEnvironmentVariable('Path','User') + ';' + [Environment]::GetEnvironmentVariable('Path','Machine'); $env:FVM_CACHE_PATH = [Environment]::GetEnvironmentVariable('FVM_CACHE_PATH','User'); <command>
+```
+
+floot does not need this for Flutter: it finds FVM's Flutter itself.
+
+## Developer Mode
+
+Flutter needs it to link plugins and FVM to link the SDK, and every new Windows has it off. The check shows the `developer-mode` row with `reason: "off"` and `byHand: true`. It is a switch in Settings that Windows asks an administrator to confirm, so it is the buyer's.
+
+Hand-off: open the page for them with `start ms-settings:developers` (opening Settings changes nothing), then ask them to switch **Developer Mode** on and answer **Yes** to the question Windows asks. Check: run the check again; the row is `satisfied: true`. Then run `floot requirements install --yes` again for Flutter.
+
+## WSL
+
+Docker Desktop needs WSL 2. Without it, Docker Desktop installs but its first start asks for Virtual Machine Platform and then WSL, each with a restart. `wsl --install` turns on both at once.
+
+Hand-off, in an administrator terminal: ask the buyer to right-click the Start button, choose **Terminal (Admin)**, answer **Yes**, then paste:
+
+```powershell
+wsl --install --no-distribution
+```
+
+`--no-distribution` leaves out the Ubuntu that Docker does not need. When it says to restart, the buyer restarts Windows. This ends your session: before they restart, tell them to open Claude Code afterwards and ask to continue the Floot setup.
+
+Check, on the next run: `wsl --status` exits `0`. Docker is still missing in the check; that is the next hand-off.
+
+## Docker Desktop
+
+Docker Desktop has no Scoop package, so the check shows `docker` with `byHand: true` and the steps in `byHandNote`. After the WSL restart, hand off its install, in **Terminal (Admin)** again:
+
+```powershell
+winget install Docker.DockerDesktop
+```
+
+The first time winget runs, it asks to accept the `msstore` source agreement: that answer is the buyer's (they type `Y` to agree). The install takes a few minutes. Check: `docker --version` answers (with the new `PATH` loaded as above), and the check shows `docker` as `degraded` (installed, not running).
+
+Docker Desktop's first start is floot's: `floot requirements install --yes` starts a stopped Docker Desktop and waits for it, and so does `floot run`. Docker then shows its own windows, which are the buyer's: its service agreement to accept, and a sign-in page with **Skip**. Hand those off when you start it. If Docker Desktop shows any other message, the buyer does what it says, then you run the check again.
+
+## Chrome
+
+`floot run web` runs the app in Chrome. Flutter lists Edge as a device too, but floot runs `-d chrome`. The check's `chrome` row says whether Chrome is installed; a floot without that row predates it, and then you look for `chrome.exe` in `$env:ProgramFiles\Google\Chrome\Application`, `${env:ProgramFiles(x86)}\Google\Chrome\Application` and `$env:LOCALAPPDATA\Google\Chrome\Application`.
+
+Hand-off, when it is missing: the buyer opens Edge, goes to https://www.google.com/chrome/, and runs the installer it downloads. A per-user Chrome installs under `AppData`, so the install is theirs (see "Claude desktop and AppData"). Check: the `chrome` row is `satisfied: true`.
+
+## Running the app
+
+On Windows floot cannot be stopped or hot reloaded from an agent yet (`floot reload` exits `69` there), so the run is a hand-off in the buyer's own window. Ask them to open a new PowerShell window (a new one sees the `PATH` the installs set) and paste:
+
+```powershell
+cd <the project folder>
+floot run web
+```
+
+Tell them what to expect: the first run downloads the backend's images for several minutes, and **Windows Firewall asks twice** whether to allow access; they answer **Allow** both times. A warning from the analytics container (`vector`) restarting is harmless. When Chrome opens with the app, the sign-up hand-off follows. In that window, `r` hot reloads, `R` restarts, and `q` quits; the backend keeps running.
