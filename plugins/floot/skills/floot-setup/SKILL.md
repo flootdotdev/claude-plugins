@@ -46,7 +46,7 @@ Each entry in `tools` has:
 
 ## Install what floot can
 
-Run `floot requirements install --yes` for everything with `byHand: false`. Without a terminal, `--yes` is required, and floot answers its own "Proceed?" with it. Some installs take several minutes, Flutter's download above all, so give the command a long timeout or run it in the background and read its output when it ends.
+Run `floot requirements install --yes` for everything with `byHand: false`. Without a terminal, `--yes` is required, and floot answers its own "Proceed?" with it. Some installs take several minutes, Flutter's download above all, so give the command a long timeout or run it in the background and read its output when it ends. floot 1.1.3 and newer exits `0` when all it leaves is by hand (and Flutter while Developer Mode is off), and `69` while a tool it could install is still missing; an older floot exits `69` whenever anything required is left. Either way, the check after it is the answer.
 
 The platform reference says where this differs: on macOS a Homebrew that is not installed yet, or a Docker Desktop to install, needs the buyer's password, so the install becomes a hand-off in their own Terminal; on Linux floot prints install steps instead of running them.
 

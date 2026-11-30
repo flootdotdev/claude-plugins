@@ -6,6 +6,8 @@ Walked on Windows 11, in a Hyper-V VM from clean and on a desktop with tools alr
 
 Claude Code runs commands in Git Bash when Git for Windows is installed, and in PowerShell otherwise. A clean Windows has no Git, so expect PowerShell first; floot's install brings Git through Scoop later. The commands below are PowerShell. From Git Bash, run each one as `powershell.exe -NoProfile -Command '<command>'`.
 
+A probe whose answer is a non-zero exit, such as `wsl --status` before WSL is in, shows as Failed to a buyer watching Claude desktop. End such a probe with `; exit 0` and read its output and `$LASTEXITCODE` (print it before the `exit`).
+
 ## Order
 
 1. floot itself.
@@ -77,6 +79,8 @@ wsl --install --no-distribution
 
 `--no-distribution` leaves out the Ubuntu that Docker does not need. When it says to restart, the buyer restarts Windows. This ends your session: before they restart, tell them to open Claude Code afterwards and ask to continue the Floot setup.
 
+After the restart, WSL may open its own "Welcome to Windows Subsystem for Linux" window; the buyer can close it.
+
 Check, on the next run: `wsl --status` exits `0`. Docker is still missing in the check; that is the next hand-off.
 
 ## Docker Desktop
@@ -89,7 +93,7 @@ winget install Docker.DockerDesktop
 
 The first time winget runs, it asks to accept the `msstore` source agreement: that answer is the buyer's (they type `Y` to agree). The install takes a few minutes. Check: `docker --version` answers (with the new `PATH` loaded as above), and the check shows `docker` as `degraded` (installed, not running).
 
-Docker Desktop's first start is floot's: `floot requirements install --yes` starts a stopped Docker Desktop and waits for it, and so does `floot run`. Docker then shows its own windows, which are the buyer's: its service agreement to accept, and a sign-in page with **Skip**. Hand those off when you start it. If Docker Desktop shows any other message, the buyer does what it says, then you run the check again.
+Docker Desktop's first start is floot's: `floot requirements install --yes` starts a stopped Docker Desktop and waits for it, and so does `floot run`. Docker then shows its own windows, which are the buyer's: a sign-in page with **Skip**, and on some first starts its service agreement to accept before it. Hand those off when you start it, naming the agreement as one that may come. If Docker Desktop shows any other message, the buyer does what it says, then you run the check again.
 
 ## Chrome
 
@@ -106,4 +110,4 @@ cd <the project folder>
 floot run web
 ```
 
-Tell them what to expect: the first run downloads the backend's images for several minutes, and **Windows Firewall asks twice** whether to allow access; they answer **Allow** both times. A warning from the analytics container (`vector`) restarting is harmless. When Chrome opens with the app, the sign-up hand-off follows. In that window, `r` hot reloads, `R` restarts, and `q` quits; the backend keeps running.
+Tell them what to expect: the first run downloads the backend's images for several minutes, and **Windows Firewall** may ask whether to allow access, once or more; each time it asks, they answer **Allow**. The warning "Analytics on Windows requires Docker daemon exposed on tcp://localhost:2375" is harmless. When Chrome opens with the app, the sign-up hand-off follows. In that window, `r` hot reloads, `R` restarts, and `q` quits; the backend keeps running.

@@ -34,7 +34,7 @@ After Homebrew installs, your shell still lacks it on the `PATH`; start commands
 
 ## Docker Desktop's first start
 
-`floot requirements install` starts a stopped Docker Desktop and waits up to two minutes for it, and `floot run` does the same. Its first start shows Docker's own windows, which are the buyer's: the service agreement to accept, and a sign-in page with **Skip**. Hand those off when you start it.
+`floot requirements install` starts a stopped Docker Desktop and waits up to two minutes for it, and `floot run` does the same. Its first start shows Docker's own windows, which are the buyer's: a sign-in page with **Skip**, and on some first starts its service agreement to accept before it. Hand those off when you start it, naming the agreement as one that may come.
 
 A Mac that is itself a virtual machine cannot run Docker Desktop (`sysctl -n kern.hv_support` prints `0`); floot says so. The local backend then needs another computer, so tell the buyer rather than retrying.
 
