@@ -94,11 +94,17 @@ If it stops with a refusal that the seat already has three active machines (exit
 
 Confirm the browser right before every run, a resumed setup included: run the check and read its `chrome` row. Chrome is optional, so the install steps above pass over it, and Flutter says it is missing only after the run has started. With `satisfied: false`, the browser is the next hand-off, as the platform reference says, then the check again. A floot whose check has no `chrome` row predates it; look where the platform reference says instead.
 
-Before the app starts, floot prints where emails arrive:
+Before the app starts, floot prints the addresses the buyer needs, Mailpit first, where emails arrive (an older floot prints only the line "Emails your app sends (sign-up codes, invites) arrive here: <address>"):
 
 ```text
-Emails your app sends (sign-up codes, invites) arrive here: http://127.0.0.1:54324
+Your app's local addresses:
+  Emails (sign-up codes, invites): http://127.0.0.1:54324
+  Your app:                        http://127.0.0.1:3000
+  Studio, your local database:     http://127.0.0.1:54323
+  Edge Functions log:              <its path>
 ```
+
+In the buyer's own terminal the same block is framed.
 
 While it starts, read its output every minute or two. floot prints a line at each stage; when nothing new has come for five minutes, find what it is waiting on (its child processes) and tell the buyer, rather than waiting longer. A device that never answers Flutter's device listing, such as a frozen Android emulator, makes floot stop after a minute with exit 69 and a line saying so (`floot run web` never waits on it): the buyer closes the emulator, then the run starts again.
 

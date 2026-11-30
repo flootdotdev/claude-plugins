@@ -127,7 +127,7 @@ Tell them what to expect:
 - a line at each stage; the first run downloads the backend's images for several minutes;
 - **Windows Firewall** may ask whether to allow access, once or more; each time it asks, they answer **Allow**;
 - the warning "Analytics on Windows requires Docker daemon exposed on tcp://localhost:2375", which is harmless;
-- the line with the address where emails arrive (Mailpit), which the sign-up uses;
+- a framed block of addresses, whose first row is where emails arrive (Mailpit), which the sign-up uses;
 - then Chrome opens by itself with the app, and the sign-up hand-off follows.
 
 The window stays open while the app runs: closing it stops the app. In that window, `r` hot reloads, `R` restarts, and `q` quits; the backend keeps running.
