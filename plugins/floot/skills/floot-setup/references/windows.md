@@ -19,10 +19,16 @@ Steps 3 to 6 can come in any order the check shows them; the only fixed orders a
 
 ## floot
 
-Install it, with no administrator needed:
+Install it, with no administrator needed, from a file: Claude Code's auto mode refuses a command that downloads a script and runs it at once, and a buyer who has never written code should not be asked to loosen it. Download the installer:
 
 ```powershell
-irm https://floot.dev/install.ps1 | iex
+New-Item -ItemType Directory -Force "$env:USERPROFILE\.floot" | Out-Null; Invoke-WebRequest -UseBasicParsing https://floot.dev/install.ps1 -OutFile "$env:USERPROFILE\.floot\install.ps1"
+```
+
+Read the file, then run it. A new Windows refuses script files by default; `-ExecutionPolicy Bypass` lifts that for this one run only:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\.floot\install.ps1"
 ```
 
 It installs `floot.exe` to `%USERPROFILE%\.floot\bin` and puts that folder at the front of the user `PATH`, which your shell does not see yet. Call it by its full path for the rest of the session:
@@ -45,10 +51,10 @@ Claude desktop, the app from claude.com, is an MSIX package: Windows keeps what 
 
 ## The PATH after an install
 
-Scoop and FVM add folders to the user `PATH` and set `FVM_CACHE_PATH`, in the registry. Your shell kept the old values. Before calling a tool the install just added, load the new values into the command:
+Scoop and FVM add folders to the user `PATH` and set `FVM_CACHE_PATH`, in the registry, and winget adds Docker's. Your shell kept the old values. floot 1.1.2 and newer reads them from the registry itself, so calling floot needs none of this. Before running a tool the install just added yourself (such as `docker --version` or `fvm`), or an older floot, load the new values into the command:
 
 ```powershell
-$env:Path = [Environment]::GetEnvironmentVariable('Path','User') + ';' + [Environment]::GetEnvironmentVariable('Path','Machine'); $env:FVM_CACHE_PATH = [Environment]::GetEnvironmentVariable('FVM_CACHE_PATH','User'); <command>
+$env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User'); $env:FVM_CACHE_PATH = [Environment]::GetEnvironmentVariable('FVM_CACHE_PATH','User'); <command>
 ```
 
 floot does not need this for Flutter: it finds FVM's Flutter itself.

@@ -29,7 +29,7 @@ Start every run here, including a run after a restart: this skill keeps no notes
 1. Find out the platform and your own shell. On Windows, Claude Code's shell is Git Bash when Git for Windows is installed and PowerShell otherwise; the Windows reference gives commands for both.
 2. Read the reference for this platform before going further: [Windows](references/windows.md), [macOS](references/macos.md) or [Linux](references/linux.md). It holds the install routes, the hand-offs and the details the walks found.
 3. Find floot: `floot --version`, then the install folder's full path if the command is not found (the reference names it). If floot is not installed, install it as the reference says.
-4. Run `floot requirements check --json`. It prints one line of JSON and exits `0` when every required tool is in place, `69` when one is not.
+4. Run `floot requirements check --json`. It prints one line of JSON; its `satisfied` says whether every required tool is in place. floot 1.1.2 and newer exits `0` whenever it printed the JSON; an older floot exits `69` when a tool is missing, which is not an error here.
 5. If its tools have no `byHand` key, floot is older than this skill, which needs floot 1.1.0 or newer. Run `floot update`, which replaces a floot from the install script without asking. For a Homebrew or Scoop install it prints the manager's upgrade command instead; run that one. Then run the check again.
 
 Each entry in `tools` has:
