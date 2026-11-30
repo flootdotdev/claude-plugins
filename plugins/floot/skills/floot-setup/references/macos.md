@@ -11,6 +11,12 @@ Walked on an Apple silicon Mac and, for the parts that need no Docker, in a clea
 
 ## floot
 
+The first look, a probe that exits `0` whether floot is there or not:
+
+```bash
+floot --version 2>/dev/null || ~/.floot/bin/floot --version 2>/dev/null || echo 'floot not found'
+```
+
 Install it, with no password needed:
 
 ```bash

@@ -11,12 +11,16 @@ floot is the engine and you are the guide. floot already knows how to check and 
 
 ## The buyer's hands
 
-Some steps belong to the buyer, because they need a person: a password, an administrator prompt, a restart or log-out, a switch in Settings, a sign-in in the browser, or an agreement or licence to accept. Each of these is a **hand-off**:
+Every step the buyer takes is a **hand-off**, whatever makes it theirs: a password, an administrator prompt, a restart or log-out, a switch in Settings, a sign-in in the browser, an agreement or licence to accept, an install that writes where only their own windows see it (such as Chrome under `AppData` on Windows), or a command that must run in their own window (such as `floot run web` on Windows).
+
+Write each hand-off for a buyer who has never opened a terminal, in four parts:
 
 1. Say in one or two plain sentences what the step is and why it is needed.
-2. Give the exact thing to do: the window to open and the lines to paste, or the switch to flip. Name a key by its name with its symbol in bold, such as **Command (⌘)**, and put what they type or paste in code, so it stands out in the chat.
-3. Say what they will see, and what to do with any question it asks.
+2. Say where the window comes from, as the platform reference gives it (on Windows: the Start button, type `PowerShell`, choose **Windows PowerShell**), then give every line to paste, the `cd` into a folder included, or the switch to flip. Name a key by its name with its symbol in bold, such as **Command (⌘)**, and put what they type or paste in code, so it stands out in the chat.
+3. Say what they will see, and what to do with any question or window that appears.
 4. Wait for them to say it is done, then **check** the result yourself before the next step.
+
+Write all four parts every time: the last hand-off of the setup as fully as the first, and a short one, such as installing a browser, as fully as a long one.
 
 One hand-off at a time: a buyer following three steps at once loses their place. Several commands that run in the same window are one hand-off. While one is open, anything else the buyer must do waits for your next message, even a step that could run alongside, such as installing a browser during the sign-in.
 
@@ -28,9 +32,11 @@ Start every run here, including a run after a restart: this skill keeps no notes
 
 1. Find out the platform and your own shell. On Windows, Claude Code's shell is Git Bash when Git for Windows is installed and PowerShell otherwise; the Windows reference gives commands for both.
 2. Read the reference for this platform before going further: [Windows](references/windows.md), [macOS](references/macos.md) or [Linux](references/linux.md). It holds the install routes, the hand-offs and the details the walks found.
-3. Find floot: `floot --version`, then the install folder's full path if the command is not found (the reference names it). If floot is not installed, install it as the reference says.
+3. Find floot with the reference's first look, which looks on the `PATH` and in the install folder. If floot is not installed, install it as the reference says.
 4. Run `floot requirements check --json`. It prints one line of JSON; its `satisfied` says whether every required tool is in place. floot 1.1.2 and newer exits `0` whenever it printed the JSON; an older floot exits `69` when a tool is missing, which is not an error here.
 5. If its tools have no `byHand` key, floot is older than this skill, which needs floot 1.1.0 or newer. Run `floot update`, which replaces a floot from the install script without asking. For a Homebrew or Scoop install it prints the manager's upgrade command instead; run that one. Then run the check again.
+
+Claude desktop marks every command that exits non-zero as **Failed**, in front of a buyer who may be watching. So a **probe**, a command whose expected answer is that something is not there yet (floot before its install, WSL before its restart), exits `0` and prints what it found; the references show how. Only a probe: run every floot command and every install as it is, so its exit is the answer you report and a real failure shows red.
 
 Each entry in `tools` has:
 
@@ -64,12 +70,13 @@ A run that says `Already logged in as <email>` is done already. Name the email o
 
 ## The first app
 
-Ask the buyer, in one message, for the choices they have not already given, with a default for each. When they have given them all, create the app straight away and say in your next message what you chose.
+Ask the buyer, in one message, for the choices they have not already given, as a numbered list: each choice on its own line, in plain words, with its default by value. Close the list by saying they can answer with their own values or with `defaults` to take them all. When they have answered, create the app straight away and say in your next message what you chose.
 
-- the project name, a lowercase Dart package name such as `my_app`;
-- their organization in reverse domain notation, from a domain they own: `acme.io` gives `io.acme` (`--org`). floot adds the project name to it for the app's ID, the Android package and the iOS bundle ID, which are hard to change later. Without a domain, the default is `com.` and their name in lowercase letters, from the name or the email they signed in with, as `floot create`'s own question suggests. Offer that default by its value, such as `com.alex`; `com.example` is never the default, because the stores refuse it;
-- whether people work together in organizations with invitations and roles (`--multi-tenancy`), and whether billing is per member (`--seat-based-billing`, which needs multi-tenancy);
-- the folder to create it in (default: their home folder, or a `Projects` folder if they have one).
+1. **The project name**, a lowercase Dart package name. Default: `my_app`.
+2. **Their organization** in reverse domain notation, from a domain they own: `acme.io` gives `io.acme` (`--org`). floot adds the project name to it for the app's ID, the Android package and the iOS bundle ID, which are hard to change later. Default: `com.` and their name in lowercase letters, from the name or the email they signed in with, as `floot create`'s own question suggests, offered by its value, such as `com.alex`. `com.example` is never the default, because the stores refuse it.
+3. **Teams**: whether people work together in organizations with invitations and roles (`--multi-tenancy`). Default: no.
+4. **Billing per member** (`--seat-based-billing`, which needs teams). Default: no.
+5. **The folder** to create it in. Default: their home folder, or a `Projects` folder if they have one, by its full path.
 
 Then create it, naming every choice so nothing is left to a default it did not pick:
 
@@ -103,6 +110,9 @@ On macOS and Linux, stop the run by stopping its background task: floot stops th
 
 ## Then
 
-Tell the buyer what they now have and where they are: the project folder, `floot run web` to run it again, and that working inside the project in Claude Code from now on gives the agent the project's own instructions.
+Tell the buyer what they now have and where they are: the project folder by its full path, `floot run web` to run it again, and that working inside the project in Claude Code from now on gives the agent the project's own instructions. Give the way there, for where they are now:
+
+- **Claude desktop:** start a new session in the **Code** tab and choose the project folder as its folder.
+- **Claude Code in a terminal:** open a new terminal as the platform reference says, `cd` into the project folder, and run `claude`.
 
 Then offer the optional part: running the app on an Android emulator or phone, and on macOS the iPhone simulator. On an ARM Linux computer there is no Android to offer; say so instead (the mobile reference says why). If they want it, follow [references/mobile.md](references/mobile.md).

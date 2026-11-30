@@ -6,7 +6,11 @@ Walked on Windows 11, in a Hyper-V VM from clean and on a desktop with tools alr
 
 Claude Code runs commands in Git Bash when Git for Windows is installed, and in PowerShell otherwise. A clean Windows has no Git, so expect PowerShell first; floot's install brings Git through Scoop later. The commands below are PowerShell. From Git Bash, run each one as `powershell.exe -NoProfile -Command '<command>'`.
 
-A probe whose answer is a non-zero exit, such as `wsl --status` before WSL is in, shows as Failed to a buyer watching Claude desktop. End such a probe with `; exit 0` and read its output and `$LASTEXITCODE` (print it before the `exit`).
+End a probe (`SKILL.md` says which commands are probes) with `; exit 0`, printing `$LASTEXITCODE` before it, such as `wsl --status; "EXIT=$LASTEXITCODE"; exit 0`, and read both. Only a probe: a floot command, `winget` or an installer runs as it is.
+
+## The buyer's PowerShell
+
+A hand-off that runs a line runs in a PowerShell window of the buyer's own. Say how to open it in every such hand-off: click the **Start** button, type `PowerShell`, and choose **Windows PowerShell**. A window opens with a line such as `PS C:\Users\walker>`. They paste with **Ctrl+V** and press **Enter**; pasting two lines or more, Windows may ask to confirm, and they choose **Paste anyway**. A window opened after an install sees the `PATH` it set; one opened before does not, so each hand-off opens a new one. The administrator steps (WSL, Docker Desktop) use **Terminal (Admin)** instead, as their sections say.
 
 ## Order
 
@@ -20,6 +24,14 @@ A probe whose answer is a non-zero exit, such as `wsl --status` before WSL is in
 Steps 3 to 6 can come in any order the check shows them; the only fixed orders are Developer Mode before Flutter, and WSL with its restart before Docker Desktop.
 
 ## floot
+
+The first look, a probe that exits `0` whether floot is there or not:
+
+```powershell
+try { floot --version } catch { 'floot not found on the PATH' }; Test-Path "$env:USERPROFILE\.floot\bin\floot.exe"; exit 0
+```
+
+A version means floot is on the `PATH`. `True` on the last line means it is installed but not on this shell's `PATH` yet; call it by that full path. Neither: install it.
 
 Install it, with no administrator needed, from a file: Claude Code's auto mode refuses a command that downloads a script and runs it at once, and a buyer who has never written code should not be asked to loosen it. Download the installer:
 
@@ -99,15 +111,23 @@ Docker Desktop's first start is floot's: `floot requirements install --yes` star
 
 `floot run web` runs the app in Chrome. Flutter lists Edge as a device too, but floot runs `-d chrome`. The check's `chrome` row says whether Chrome is installed; a floot without that row predates it, and then you look for `chrome.exe` in `$env:ProgramFiles\Google\Chrome\Application`, `${env:ProgramFiles(x86)}\Google\Chrome\Application` and `$env:LOCALAPPDATA\Google\Chrome\Application`.
 
-Hand-off, when it is missing: the buyer opens Edge, goes to https://www.google.com/chrome/, and runs the installer it downloads. A per-user Chrome installs under `AppData`, so the install is theirs (see "Claude desktop and AppData"). Check: the `chrome` row is `satisfied: true`.
+Hand-off, when it is missing. A per-user Chrome installs under `AppData`, so the install is theirs (see "Claude desktop and AppData"). The buyer opens **Microsoft Edge** (on the taskbar, or the **Start** button and type `Edge`), goes to https://www.google.com/chrome/, and clicks **Download Chrome**; Edge may show a note suggesting it instead, and they carry on. Edge shows the download at the top right: they click **Open file**. Windows may ask whether to let the installer make changes: **Yes**. The installer fetches Chrome and opens it when done; whether to make it the default browser is their choice, and they can close it. Check: the `chrome` row is `satisfied: true`.
 
 ## Running the app
 
-On Windows floot cannot be stopped or hot reloaded from an agent yet (`floot reload` exits `69` there), so the run is a hand-off in the buyer's own window. Ask them to open a new PowerShell window (a new one sees the `PATH` the installs set) and paste:
+On Windows floot cannot be stopped or hot reloaded from an agent yet (`floot reload` exits `69` there), so the run is a hand-off in the buyer's own window: a new PowerShell window, opened as "The buyer's PowerShell" says. They paste the two lines, with the project's full path in quotes:
 
 ```powershell
-cd <the project folder>
+cd "<the project's full path>"
 floot run web
 ```
 
-Tell them what to expect: the first run downloads the backend's images for several minutes, and **Windows Firewall** may ask whether to allow access, once or more; each time it asks, they answer **Allow**. The warning "Analytics on Windows requires Docker daemon exposed on tcp://localhost:2375" is harmless. When Chrome opens with the app, the sign-up hand-off follows. In that window, `r` hot reloads, `R` restarts, and `q` quits; the backend keeps running.
+Tell them what to expect:
+
+- a line at each stage; the first run downloads the backend's images for several minutes;
+- **Windows Firewall** may ask whether to allow access, once or more; each time it asks, they answer **Allow**;
+- the warning "Analytics on Windows requires Docker daemon exposed on tcp://localhost:2375", which is harmless;
+- the line with the address where emails arrive (Mailpit), which the sign-up uses;
+- then Chrome opens by itself with the app, and the sign-up hand-off follows.
+
+The window stays open while the app runs: closing it stops the app. In that window, `r` hot reloads, `R` restarts, and `q` quits; the backend keeps running.

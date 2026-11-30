@@ -13,6 +13,14 @@ On Linux `floot requirements install` prints what to install rather than install
 
 ## floot
 
+The first look, a probe that exits `0` whether floot is there or not:
+
+```bash
+floot --version 2>/dev/null || ~/.floot/bin/floot --version 2>/dev/null || echo 'floot not found'
+```
+
+To install it:
+
 ```bash
 mkdir -p ~/.floot && curl -fsSL https://floot.dev/install.sh -o ~/.floot/install.sh
 ```
