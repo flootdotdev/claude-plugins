@@ -16,7 +16,7 @@ Every step the buyer takes is a **hand-off**, whatever makes it theirs: a passwo
 Write each hand-off for a buyer who has never opened a terminal, in four parts:
 
 1. Say in one or two plain sentences what the step is and why it is needed.
-2. Say where the window comes from, as the platform reference gives it (on Windows: the Start button, type `PowerShell`, choose **Windows PowerShell**), then give every line to paste, the `cd` into a folder included, or the switch to flip. Name a key by its name with its symbol in bold, such as **Command (⌘)**, and put what they type or paste in code, so it stands out in the chat.
+2. Say where the window comes from, as the platform reference gives it (on Windows: right-click the Start button, choose **Terminal**), then give every line to paste, the `cd` into a folder included, or the switch to flip. Name a key by its name with its symbol in bold, such as **Command (⌘)**, and put what they type or paste in code, so it stands out in the chat.
 3. Say what they will see, and what to do with any question or window that appears.
 4. Wait for them to say it is done, then **check** the result yourself before the next step.
 
@@ -60,7 +60,7 @@ Your shell started before the install, so it does not see what the install just 
 
 Then run the check again. Repeat until every required tool has `satisfied: true`, taking the `byHand` rows as hand-offs, one at a time, in the order the reference gives (Developer Mode before Flutter, WSL before Docker Desktop on Windows).
 
-When a step ends the session (a restart, a log-out, a new Claude Code session for a `PATH` only a new session sees), say so before the buyer takes it, and tell them what to do after: open Claude Code again and ask to continue the Floot setup. The next run starts at the check and picks up where this one stopped.
+When a step ends the session (a restart, a log-out, a new Claude Code session for a `PATH` only a new session sees), say so before the buyer takes it, and tell them what to do after: open Claude Code again, in this conversation or a new one, and ask to continue the Floot setup. The next run starts at the check and picks up where this one stopped.
 
 ## Sign in
 

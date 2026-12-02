@@ -10,7 +10,7 @@ End a probe (`SKILL.md` says which commands are probes) with `; exit 0`, printin
 
 ## The buyer's PowerShell
 
-A hand-off that runs a line runs in a PowerShell window of the buyer's own. Say how to open it in every such hand-off: click the **Start** button, type `PowerShell`, and choose **Windows PowerShell**. A window opens with a line such as `PS C:\Users\walker>`. They paste with **Ctrl+V** and press **Enter**; pasting two lines or more, Windows may ask to confirm, and they choose **Paste anyway**. A window opened after an install sees the `PATH` it set; one opened before does not, so each hand-off opens a new one. The administrator steps (WSL, Docker Desktop) use **Terminal (Admin)** instead, as their sections say.
+A hand-off that runs a line runs in a PowerShell window of the buyer's own. Say how to open it in every such hand-off: right-click the **Start** button and choose **Terminal**. A window opens in their user folder, with a line such as `PS C:\Users\walker>`; the **Windows PowerShell** that the Start search offers opens in `C:\WINDOWS\system32` on Windows 11 instead, which the walk found. On Windows 10, where that menu has no Terminal, it says **Windows PowerShell**. They paste with **Ctrl+V** and press **Enter**; pasting two lines or more, Windows may ask to confirm, and they choose **Paste anyway**. A window opened after an install sees the `PATH` it set; one opened before does not, so each hand-off opens a new one. The administrator steps (WSL, Docker Desktop) use **Terminal (Admin)** from the same menu instead, as their sections say.
 
 ## Order
 
@@ -89,7 +89,7 @@ Hand-off, in an administrator terminal: ask the buyer to right-click the Start b
 wsl --install --no-distribution
 ```
 
-`--no-distribution` leaves out the Ubuntu that Docker does not need. When it says to restart, the buyer restarts Windows. This ends your session: before they restart, tell them to open Claude Code afterwards and ask to continue the Floot setup.
+`--no-distribution` leaves out the Ubuntu that Docker does not need. When it says to restart, the buyer restarts Windows. This ends your session: before they restart, tell them to open Claude Code afterwards, in this conversation or a new one, and ask to continue the Floot setup.
 
 After the restart, WSL may open its own "Welcome to Windows Subsystem for Linux" window; the buyer can close it.
 
@@ -115,7 +115,7 @@ Hand-off, when it is missing. A per-user Chrome installs under `AppData`, so the
 
 ## Running the app
 
-On Windows floot cannot be stopped or hot reloaded from an agent yet (`floot reload` exits `69` there), so the run is a hand-off in the buyer's own window: a new PowerShell window, opened as "The buyer's PowerShell" says. They paste the two lines, with the project's full path in quotes:
+On Windows floot cannot be stopped or hot reloaded from an agent yet (`floot reload` exits `69` there), so the run is a hand-off in the buyer's own window: a new Terminal window, opened as "The buyer's PowerShell" says. They paste the two lines, with the project's full path in quotes:
 
 ```powershell
 cd "<the project's full path>"
@@ -128,6 +128,6 @@ Tell them what to expect:
 - **Windows Firewall** may ask whether to allow access, once or more; each time it asks, they answer **Allow**;
 - the warning "Analytics on Windows requires Docker daemon exposed on tcp://localhost:2375", which is harmless;
 - a framed block of addresses, whose first row is where emails arrive (Mailpit), which the sign-up uses;
-- then Chrome opens by itself with the app, and the sign-up hand-off follows.
+- then Chrome opens by itself with the app, and on the project's first run with Mailpit in a second tab, so the sign-up hand-off points to that tab rather than a new one.
 
 The window stays open while the app runs: closing it stops the app. In that window, `r` hot reloads, `R` restarts, and `q` quits; the backend keeps running.

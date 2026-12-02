@@ -63,7 +63,7 @@ The check's `chrome` row looks where Flutter does: `google-chrome` on the `PATH`
 Docker Engine's socket belongs to the `docker` group, and a group applies from the next login. Until then the check shows `docker` with `state: "refused"`, `byHand: true`, and the group step in `byHandNote`. Tell which case it is:
 
 - `id -nG "$USER"` lists no `docker`: the buyer has not joined it yet. Hand off `sudo usermod -aG docker $USER` in their terminal.
-- It lists `docker` but `id -nG` (this session) does not: they joined it, and only a new login applies it. Hand off a restart of the computer, not a log-out: on Ubuntu's desktop the user's service manager outlives a log-out and starts the new desktop and its terminals with the old groups, which the walk found. This ends your session: tell them to open Claude Code afterwards and ask to continue the Floot setup.
+- It lists `docker` but `id -nG` (this session) does not: they joined it, and only a new login applies it. Hand off a restart of the computer, not a log-out: on Ubuntu's desktop the user's service manager outlives a log-out and starts the new desktop and its terminals with the old groups, which the walk found. This ends your session: tell them to open Claude Code afterwards, in this conversation or a new one, and ask to continue the Floot setup.
 
 A stopped Docker Engine is a hand-off too: `sudo systemctl start docker`. floot prints that line rather than running it.
 
