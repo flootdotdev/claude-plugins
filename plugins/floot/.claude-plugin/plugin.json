@@ -1,16 +1,28 @@
 {
   "name": "floot-starter-kit",
   "displayName": "Floot Starter Kit",
-  "version": "1.0.9",
+  "version": "1.0.10",
   "description": "Sets up a computer for Floot: the floot CLI, every tool it needs, sign-in, and your first app running with a sign-up.",
   "author": {
     "name": "Boring Software OÜ",
     "url": "https://floot.dev"
   },
-  "homepage": "https://docs.floot.dev/cli",
+  "homepage": "https://floot.dev",
+  "repository": "https://github.com/flootdotdev/claude-plugins",
   "license": "MIT",
+  "keywords": [
+    "flutter",
+    "supabase",
+    "dart",
+    "starter-kit",
+    "boilerplate",
+    "saas",
+    "mobile-app",
+    "setup"
+  ],
   "icon": "./logo.svg",
   "documentationUrl": "https://docs.floot.dev/get-started",
+  "supportUrl": "https://docs.floot.dev/troubleshooting",
   "privacyPolicyUrl": "https://floot.dev/privacy",
   "termsOfServiceUrl": "https://floot.dev/terms"
 }
