@@ -15,6 +15,14 @@ In Claude desktop, the marketplace is added from the Plugins page instead: follo
 
 Then, in a new session, ask: "Set up my computer for Floot."
 
+## Data and services
+
+The skill itself stores nothing and sends nothing. It runs commands on your computer, and some of them reach these services:
+
+- **Floot's backend**, through the floot CLI: `floot login` signs you in through your browser, `floot create` registers your computer and renews its license, sending your session, the computer's name (its hostname), its operating system and its public keys, and `floot devices` lists or retires the computers on your seat. The skill reads the email `floot login` reports, to name your account and suggest your organization, and keeps it nowhere. What the backend keeps, and for how long, is in the [privacy policy](https://floot.dev/privacy).
+- **floot.dev and GitHub**, which serve the floot install script and the CLI's releases.
+- **Each tool's own source**, for the tools Floot needs: Homebrew on macOS, Scoop and winget on Windows, Ubuntu's packages and Docker's install script on Linux, FVM and Flutter, the Supabase CLI and Deno. These see your IP address under their own policies.
+
 ## Other agents
 
 The skill is one folder, `plugins/floot/skills/floot-setup`. Copy it into the skills folder your agent reads (for Codex and Copilot, `.agents/skills/floot-setup` in your home folder or project). Only Claude Code is walked and supported.
