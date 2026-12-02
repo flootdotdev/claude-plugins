@@ -1,6 +1,6 @@
 # Floot for Claude Code
 
-A Claude Code plugin marketplace with one plugin, `floot`, whose skill sets up a computer for Floot: the floot CLI, every tool a Floot project needs, sign-in, and the first app running with a sign-up.
+A Claude Code plugin marketplace with one plugin, `floot-starter-kit`, whose skill sets up a computer for Floot: the floot CLI, every tool a Floot project needs, sign-in, and the first app running with a sign-up.
 
 ## Install
 
@@ -8,7 +8,7 @@ In Claude Code in a terminal:
 
 ```text
 /plugin marketplace add flootdotdev/claude-plugins
-/plugin install floot@floot
+/plugin install floot-starter-kit@floot
 ```
 
 In Claude desktop, the marketplace is added from the Plugins page instead: follow the Claude desktop tab of [Get started](https://docs.floot.dev/get-started).
