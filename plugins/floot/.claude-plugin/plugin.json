@@ -1,10 +1,16 @@
 {
   "name": "floot",
-  "version": "1.0.6",
+  "displayName": "Floot Starter Kit",
+  "version": "1.0.8",
   "description": "Sets up a computer for Floot: the floot CLI, every tool it needs, sign-in, and your first app running with a sign-up.",
   "author": {
-    "name": "Floot",
+    "name": "Boring Software OÜ",
     "url": "https://floot.dev"
   },
-  "homepage": "https://docs.floot.dev/cli"
+  "homepage": "https://docs.floot.dev/cli",
+  "license": "MIT",
+  "icon": "./logo.svg",
+  "documentationUrl": "https://docs.floot.dev/get-started",
+  "privacyPolicyUrl": "https://floot.dev/privacy",
+  "termsOfServiceUrl": "https://floot.dev/terms"
 }
