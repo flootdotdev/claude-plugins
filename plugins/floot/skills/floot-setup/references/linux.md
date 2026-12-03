@@ -19,13 +19,19 @@ The first look, a probe that exits `0` whether floot is there or not:
 floot --version 2>/dev/null || ~/.floot/bin/floot --version 2>/dev/null || echo 'floot not found'
 ```
 
-To install it:
+To install it: This skill pins the installer and the floot it installs, so what runs is what was reviewed: the installer from a fixed commit, checked against its SHA-256, and floot 1.1.4. Download it and check it:
 
 ```bash
-mkdir -p ~/.floot && curl -fsSL https://floot.dev/install.sh -o ~/.floot/install.sh
+mkdir -p ~/.floot && curl -fsSL https://raw.githubusercontent.com/flootdotdev/floot/01eb6f15c1c851c5fb4fe04d92de216eeb202976/install.sh -o ~/.floot/install.sh && echo "ba55b2110b6025dfc4f7ac8329ee2f771c18a56248fdadb24bcc8ca8eb186f25  $HOME/.floot/install.sh" | sha256sum -c
 ```
 
-Read the file, then run it with `sh ~/.floot/install.sh`. Claude Code's auto mode refuses a command that downloads a script and runs it at once, so the download and the run are two steps.
+The check prints `OK`. Anything else means the file is not the one this skill was reviewed with: do not run it, and hand the install to the buyer, who follows https://docs.floot.dev/cli in their own terminal. Otherwise read the file, then run it with the pinned version:
+
+```bash
+FLOOT_VERSION=1.1.4 sh ~/.floot/install.sh
+```
+
+Claude Code's auto mode refuses a command that downloads a script and runs it at once, so the download and the run are two steps. The skill does not run `floot update` after it; floot says itself when a newer version is out.
 
 Ubuntu Desktop ships no `curl` (nor Git); when `command -v curl` finds none, the buyer's first hand-off is `sudo apt-get install -y curl` in their own terminal.
 
