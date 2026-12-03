@@ -33,19 +33,21 @@ try { floot --version } catch { 'floot not found on the PATH' }; Test-Path "$env
 
 A version means floot is on the `PATH`. `True` on the last line means it is installed but not on this shell's `PATH` yet; call it by that full path. Neither: install it.
 
-Install it, with no administrator needed, from a file: Claude Code's auto mode refuses a command that downloads a script and runs it at once, and a buyer who has never written code should not be asked to loosen it. This skill also pins the installer and the floot it installs, so what runs is what was reviewed: the installer from a fixed commit, checked against its SHA-256, and floot 1.1.4. Download it and check it:
+Install it, with no administrator needed, from a file: Claude Code's auto mode refuses a command that downloads a script and runs it at once, and a buyer who has never written code should not be asked to loosen it. This skill also pins the installer and the floot it installs, so what runs is what was reviewed: the installer from a fixed commit, checked against its SHA-256, and the floot 1.1.4 archive, checked against its own. Download it and check it:
 
 ```powershell
-New-Item -ItemType Directory -Force "$env:USERPROFILE\.floot" | Out-Null; Invoke-WebRequest -UseBasicParsing https://raw.githubusercontent.com/flootdotdev/floot/01eb6f15c1c851c5fb4fe04d92de216eeb202976/install.ps1 -OutFile "$env:USERPROFILE\.floot\install.ps1"; (Get-FileHash "$env:USERPROFILE\.floot\install.ps1" -Algorithm SHA256).Hash -eq 'b75d39c793bcc964762decd8edd8192742aee918c7cd90bf8e584c880694645b'
+New-Item -ItemType Directory -Force "$env:USERPROFILE\.floot" | Out-Null; Invoke-WebRequest -UseBasicParsing https://raw.githubusercontent.com/flootdotdev/floot/ffebf1e9d930a0daf1a3c18b129490cf88ba9f04/install.ps1 -OutFile "$env:USERPROFILE\.floot\install.ps1"; (Get-FileHash "$env:USERPROFILE\.floot\install.ps1" -Algorithm SHA256).Hash -eq '5ff3982188a8917795a8709d1bb928b989bc511419080b4f08ef8ba8daf46acb'
 ```
 
-The last line prints `True`. `False` means the file is not the one this skill was reviewed with: do not run it, and hand the install to the buyer, who follows https://docs.floot.dev/cli in their own Terminal. Otherwise read the file, then run it with the pinned version. A new Windows refuses script files by default; `-ExecutionPolicy Bypass` lifts that for this one run only:
+The last line prints `True`. `False` means the file is not the one this skill was reviewed with: do not run it, and hand the install to the buyer, who follows https://docs.floot.dev/cli in their own Terminal. Otherwise read the file, then run it with the pinned version and the archive's checksum. A new Windows refuses script files by default; `-ExecutionPolicy Bypass` lifts that for this one run only:
 
 ```powershell
-$env:FLOOT_VERSION = '1.1.4'; powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\.floot\install.ps1"
+$env:FLOOT_VERSION = '1.1.4'; $env:FLOOT_SHA256 = '62cc888e9d66962403e3b556acb5956f6d5947f2f90ccd8acf7ea8bdfa69dd21'; powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\.floot\install.ps1"
 ```
 
-The skill does not run `floot update` after it; floot says itself when a newer version is out.
+The installer refuses an archive whose checksum differs and installs nothing; then hand the install to the buyer as above.
+
+The setup stays on this version; floot itself tells the buyer when a newer one is out.
 
 It installs `floot.exe` to `%USERPROFILE%\.floot\bin` and puts that folder at the front of the user `PATH`, which your shell does not see yet. Call it by its full path for the rest of the session:
 

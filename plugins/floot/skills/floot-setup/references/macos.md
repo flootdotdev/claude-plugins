@@ -17,19 +17,26 @@ The first look, a probe that exits `0` whether floot is there or not:
 floot --version 2>/dev/null || ~/.floot/bin/floot --version 2>/dev/null || echo 'floot not found'
 ```
 
-Install it, with no password needed. This skill pins the installer and the floot it installs, so what runs is what was reviewed: the installer from a fixed commit, checked against its SHA-256, and floot 1.1.4. Download it and check it:
+Install it, with no password needed. This skill pins the installer and the floot it installs, so what runs is what was reviewed: the installer from a fixed commit, checked against its SHA-256, and the floot 1.1.4 archive, checked against the SHA-256 for this machine. Download it and check it:
 
 ```bash
-mkdir -p ~/.floot && curl -fsSL https://raw.githubusercontent.com/flootdotdev/floot/01eb6f15c1c851c5fb4fe04d92de216eeb202976/install.sh -o ~/.floot/install.sh && echo "ba55b2110b6025dfc4f7ac8329ee2f771c18a56248fdadb24bcc8ca8eb186f25  $HOME/.floot/install.sh" | shasum -a 256 -c
+mkdir -p ~/.floot && curl -fsSL https://raw.githubusercontent.com/flootdotdev/floot/ffebf1e9d930a0daf1a3c18b129490cf88ba9f04/install.sh -o ~/.floot/install.sh && echo "0c06380e00d34e19fc9d19b574e03203bd2e46ea08090a355b85a7b802e3ff3d  $HOME/.floot/install.sh" | shasum -a 256 -c
 ```
 
-The check prints `OK`. Anything else means the file is not the one this skill was reviewed with: do not run it, and hand the install to the buyer, who follows https://docs.floot.dev/cli in their own terminal. Otherwise read the file, then run it with the pinned version:
+The check prints `OK`. Anything else means the file is not the one this skill was reviewed with: do not run it, and hand the install to the buyer, who follows https://docs.floot.dev/cli in their own terminal. Otherwise read the file, then run it with the pinned version and the archive's checksum for this machine, from `uname -m`:
+
+| `uname -m` | `FLOOT_SHA256` |
+| --- | --- |
+| `arm64` | `be690e4b67157a4e2c38189f892a0da1a929a44a8e03a3fb522cbabafa6c9079` |
+| `x86_64` | `94f511a88d36bcad3a4606635f948acf588811f0e3fbba21733206d521fd2ee0` |
 
 ```bash
-FLOOT_VERSION=1.1.4 sh ~/.floot/install.sh
+FLOOT_VERSION=1.1.4 FLOOT_SHA256=<the checksum above> sh ~/.floot/install.sh
 ```
 
-Claude Code's auto mode refuses a command that downloads a script and runs it at once, so the download and the run are two steps. The skill does not run `floot update` after it; floot says itself when a newer version is out.
+The installer refuses an archive whose checksum differs and installs nothing; then hand the install to the buyer as above.
+
+Claude Code's auto mode refuses a command that downloads a script and runs it at once, so the download and the run are two steps. The setup stays on this version; floot itself tells the buyer when a newer one is out.
 
 It installs to `~/.floot/bin/floot` and adds a block to the shell profile, which your shell has not read. Call it by its full path for the rest of the session: `~/.floot/bin/floot`.
 
